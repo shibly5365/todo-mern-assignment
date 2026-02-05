@@ -1,0 +1,232 @@
+.todo-list-section {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.todo-list-container {
+    display: grid;
+    gap: 1.25rem;
+    perspective: 1000px;
+}
+
+.todo-item {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid transparent;
+    animation: slideInUp 0.5s ease-out backwards;
+}
+
+/* Stagger animation for items would be handled in JS typically, 
+   but we can use nth-child for a few items for CSS-only stagger effect */
+.todo-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.todo-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.todo-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.todo-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.todo-item:hover {
+    transform: translateY(-4px) scale(1.01);
+    background-color: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-left-color: var(--color-accent-primary);
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.todo-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.todo-completed {
+    text-decoration: line-through;
+    color: #64748b;
+    opacity: 0.7;
+}
+
+.todo-desc {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.todo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.date-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    border-width: 1px;
+    border-style: solid;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.status-completed {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.2);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+}
+
+.status-in-progress {
+    background: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.1);
+}
+
+.status-pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
+}
+
+.todo-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-icon.edit {
+    color: #60a5fa;
+}
+
+.btn-icon.edit:hover {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn-icon.delete {
+    color: #f87171;
+}
+
+.btn-icon.delete:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--color-text-secondary);
+}
+
+.empty-state p {
+    font-size: 1.25rem;
+    margin-top: 1rem;
+}
+
+/* Loading */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    padding: 5rem 0;
+}
+
+.spinner {
+    color: var(--color-accent-primary);
+    font-size: 3rem;
+    animation: spin 1s linear infinite;
+    filter: drop-shadow(0 0 8px var(--color-accent-glow));
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Response */
+@media (min-width: 640px) {
+    .todo-item {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .todo-actions {
+        flex-direction: column;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: all 0.3s ease;
+    }
+
+    .todo-item:hover .todo-actions {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .todo-meta {
+        border-top: none;
+        padding-top: 0;
+        margin-top: 0.75rem;
+        justify-content: flex-start;
+    }
+}

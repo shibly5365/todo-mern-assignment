@@ -1,0 +1,35 @@
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.5rem 0;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.page-indicator {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    background: rgba(15, 23, 42, 0.4);
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--glass-border);
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.page-indicator span {
+    color: var(--color-accent-primary);
+    font-size: 1.1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
